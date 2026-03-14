@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Report — AquaWise</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#eee;font-size:14px;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-weight:600;color:#eee;line-height:1.3}
+p{margin:0}
+nav{background:#1c1c1c;border-bottom:1px solid #2e2e2e;position:fixed;top:0;left:0;right:0;z-index:100}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:.9rem;font-weight:600;color:#eee;text-decoration:none}
+.brand span{color:#3b82f6}
+.nav-links{display:flex;gap:2px}
+.nl{color:#777;font-size:.82rem;padding:4px 10px;border-radius:4px;text-decoration:none}
+.nl:hover{color:#eee;text-decoration:none}
+.nl.active{color:#3b82f6}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.chip{display:inline-block;color:#3b82f6;font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.phdr{padding:88px 0 28px;border-bottom:1px solid #2e2e2e}
+.phdr h1{font-size:1.5rem;margin-bottom:8px}
+.phdr p{color:#777;font-size:.88rem;max-width:460px}
+.content{padding:32px 20px;max-width:1140px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+@media(max-width:768px){.content{grid-template-columns:1fr}}
+.card{background:#1c1c1c;border:1px solid #2e2e2e;border-radius:6px;padding:18px;color:#eee}
+label{display:block;color:#777;font-size:.75rem;margin-bottom:4px}
+select,input,textarea{width:100%;background:#111;border:1px solid #2e2e2e;border-radius:6px;color:#eee;padding:8px 10px;font-family:inherit;font-size:.82rem;display:block;margin-bottom:12px}
+select:focus,input:focus,textarea:focus{border-color:#3b82f6;outline:none}
+textarea{resize:none;height:72px}
+.btn{background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:9px;font-size:.82rem;font-weight:500;width:100%;cursor:pointer;margin-top:4px}
+.btn:hover{opacity:.85}
+.sol-box{background:#1c1c1c;border:1px solid #2e2e2e;border-left:2px solid #3b82f6;border-radius:6px;padding:14px;margin-top:10px;display:none}
+.sol-box.show{display:block}
+.sol-lbl{font-size:.65rem;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.sol-text{font-size:.82rem;color:#eee;line-height:1.55}
+.tbl-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tbl-title{font-size:.88rem;font-weight:500;color:#eee}
+.count{color:#3b82f6;font-size:.78rem;margin-left:4px}
+.clear-btn{background:none;border:1px solid #2e2e2e;color:#777;font-size:.72rem;padding:3px 10px;border-radius:4px;cursor:pointer}
+.clear-btn:hover{border-color:#777;color:#eee}
+.tbl-wrap{border:1px solid #2e2e2e;border-radius:6px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.78rem;table-layout:fixed}
+thead th{background:#1c1c1c;color:#777;font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:9px 12px;border-bottom:1px solid #2e2e2e;text-align:left}
+tbody td{background:#111;color:#eee;border-bottom:1px solid #2e2e2e;padding:9px 12px;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#1c1c1c}
+.empty{text-align:center;padding:40px 0;color:#777;font-size:.85rem}
+.err{color:#f87171;font-size:.78rem;margin-top:8px;display:none}
+footer{background:#1c1c1c;border-top:1px solid #2e2e2e;padding:20px;text-align:center;color:#777;font-size:.76rem;margin-top:32px}
+footer span{color:#eee;font-weight:500}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">Aqua<span>Wise</span></a>
+    <div class="nav-links">
+      <a class="nl" href="/">Home</a>
+      <a class="nl" href="/irrigation">Irrigation</a>
+      <a class="nl active" href="/report">Report</a>
+      <a class="nl" href="/analyzer">Analyzer</a>
+    </div>
+  </div>
+</nav>
+
+<div class="phdr">
+  <div class="wrap">
+    <div class="chip">Module 2</div>
+    <h1>Water Problem Reporting</h1>
+    <p>Report issues in your area. AI suggests a temporary fix instantly and reports are saved locally.</p>
+  </div>
+</div>
+
+<div class="content">
+  <div>
+    <div class="card">
+      <label>Your Name</label>
+      <input type="text" id="repName" placeholder="e.g. Ramesh Kumar"/>
+      <label>Location</label>
+      <input type="text" id="repLocation" placeholder="e.g. Hyderabad"/>
+      <label>Problem Type</label>
+      <select id="repProblem">
+        <option value="Pipe Leakage">Pipe Leakage</option>
+        <option value="Borewell Dry">Borewell Dry</option>
+        <option value="No Water Supply">No Water Supply</option>
+        <option value="Water Contamination">Water Contamination</option>
+      </select>
+      <label>Description</label>
+      <textarea id="repDesc" placeholder="Describe briefly…"></textarea>
+      <label>Severity</label>
+      <select id="repSeverity">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button class="btn" onclick="submitReport()">Submit Report</button>
+      <div class="err" id="repError"></div>
+    </div>
+    <div class="sol-box" id="solutionBox">
+      <div class="sol-lbl">AI Solution</div>
+      <div class="sol-text" id="solutionText"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="tbl-header">
+      <div class="tbl-title">Reports <span class="count" id="reportCount">0</span></div>
+      <button class="clear-btn" onclick="clearReports()">Clear</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:20%">Location</th><th style="width:22%">Problem</th><th style="width:12%">Severity</th><th>Solution</th></tr></thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyState">No reports yet.</div>
+  </div>
+</div>
+
+<footer><span>AquaWise</span> &nbsp;·&nbsp; Every drop counts.</footer>
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+</body>
+</html>
